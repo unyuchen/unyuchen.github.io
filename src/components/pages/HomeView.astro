@@ -103,7 +103,7 @@ const linkCls =
   <section class="mt-16">
     <SectionTitle title={ui.home.aboutTitle} />
     <div class="space-y-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
-      {profile.bioParagraphs.map((para) => <p>{pickText(para, locale)}</p>)}
+      {profile.bioParagraphs.map((para) => <p set:html={pickText(para, locale)} />)}
     </div>
     <div class="mt-6 flex flex-wrap items-center gap-2">
       <span class="mr-1 text-[13.5px] font-medium text-[var(--text-primary)]">
@@ -127,7 +127,7 @@ const linkCls =
         newsItems.slice(0, 6).map((item) => (
           <li class={row}>
             <span class={dateCls}>{item.date}</span>
-            <p class="text-[14.5px] leading-relaxed text-[var(--text-secondary)]">{pickText(item.content, locale)}</p>
+            <p class="text-[14.5px] leading-relaxed text-[var(--text-secondary)]" set:html={pickText(item.content, locale)} />
           </li>
         ))
       }
@@ -164,7 +164,7 @@ const linkCls =
               <p class="text-[15px] font-medium text-[var(--text-primary)]">{pickText(exp.role, locale)}</p>
               <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(exp.organization, locale)}</p>
               {exp.highlights.map((h) => (
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">{pickText(h, locale)}</p>
+                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]" set:html={pickText(h, locale)} />
               ))}
             </div>
           </li>
@@ -203,9 +203,10 @@ const linkCls =
               <div>
                 <p class="text-[15px] font-medium text-[var(--text-primary)]">{pickText(item.role, locale)}</p>
                 <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(item.organization, locale)}</p>
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">
-                  {pickText(item.description, locale)}
-                </p>
+                <p
+                  class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]"
+                  set:html={pickText(item.description, locale)}
+                />
               </div>
             </li>
           ))}

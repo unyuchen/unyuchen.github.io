@@ -22,8 +22,8 @@ export const newsItems: NewsItem[] = [
     date: '2026.08',
     tag: 'career',
     content: {
-      en: 'Enrolled as an M.Sc. student in Artificial Intelligence at the University of Macau, joined Prof. Gaojie Jin\'s research group, and began serving as a Research Assistant (RA) and Teaching Assistant (TA).',
-      zh: '入学澳门大学攻读人工智能硕士，加入金高杰教授课题组，并担任科研助理（RA）与教学助理（TA）。',
+      en: 'Enrolled as an M.Sc. student in Artificial Intelligence at the University of Macau, joined <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>\'s research group, and began serving as a Research Assistant (RA) and Teaching Assistant (TA).',
+      zh: '入学澳门大学攻读人工智能硕士，加入<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>课题组，并担任科研助理（RA）与教学助理（TA）。',
     },
   },
   {

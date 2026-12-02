@@ -48,8 +48,8 @@ export const education: EducationItem[] = [
     },
     details: [
       {
-        en: 'Advisor: Prof. Gaojie Jin · Roles: Research Assistant (RA) & Teaching Assistant (TA)',
-        zh: '导师：金高杰教授 · 担任科研助理（RA）与教学助理（TA）',
+        en: 'Advisor: <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a> · Roles: Research Assistant (RA) & Teaching Assistant (TA)',
+        zh: '导师：<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a> · 担任科研助理（RA）与教学助理（TA）',
       },
       {
         en: 'Research Focus: Trustworthy AI, Reinforcement Learning, and Multimodal Learning',
@@ -93,8 +93,8 @@ export const experiences: ExperienceItem[] = [
     type: 'research',
     highlights: [
       {
-        en: 'Conducting graduate research on Trustworthy AI, Reinforcement Learning, and Multimodal Learning under the supervision of Prof. Gaojie Jin.',
-        zh: '在金高杰教授指导下开展可信人工智能（Trustworthy AI）、强化学习与多模态学习方向的研究工作。',
+        en: 'Conducting graduate research on Trustworthy AI, Reinforcement Learning, and Multimodal Learning under the supervision of <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>.',
+        zh: '在<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>指导下开展可信人工智能（Trustworthy AI）、强化学习与多模态学习方向的研究工作。',
       },
     ],
   },
@@ -135,7 +135,7 @@ export const awards: AwardItem[] = [
     },
   },
   {
-    year: '2026',
+    year: '2026.08',
     title: {
       en: "Full Master's Funding (Graduate Assistantship)",
       zh: '澳门大学硕士全额资助（Full Funding）',
@@ -146,7 +146,7 @@ export const awards: AwardItem[] = [
     },
   },
   {
-    year: '2024',
+    year: '2024.12',
     title: {
       en: 'University Scholarship',
       zh: '山东农业大学奖学金',
@@ -192,8 +192,8 @@ export const leadershipItems: LeadershipItem[] = [
     },
     period: '2026.08 – Present',
     description: {
-      en: 'Coordinated graduate admissions promotion and inter-university outreach across 30+ Project 985 and 211 universities in Mainland China, supervised by Ms. Grace Ka Man Chio.',
-      zh: '在赵家雯老师指导下负责研究生招生宣传与高校外联，累计对接联系内地 30 余所 985、211 高校。',
+      en: 'Coordinated graduate admissions promotion and inter-university outreach across 30+ Project 985 and 211 universities in Mainland China, supervised by <a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">Ms. Grace Ka Man Chio</a>.',
+      zh: '在<a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">赵家雯老师</a>指导下负责研究生招生宣传与高校外联，累计对接联系内地 30 余所 985、211 高校。',
     },
   },
   {

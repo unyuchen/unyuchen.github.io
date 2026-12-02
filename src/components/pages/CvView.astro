@@ -55,7 +55,7 @@ const btnCls =
               </p>
               <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(edu.degree, locale)}</p>
               {edu.details.map((d) => (
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">{pickText(d, locale)}</p>
+                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]" set:html={pickText(d, locale)} />
               ))}
             </div>
           </li>
@@ -78,7 +78,7 @@ const btnCls =
                 <span class="text-[var(--text-muted)]"> · {pickText(exp.location, locale)}</span>
               </p>
               {exp.highlights.map((h) => (
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">{pickText(h, locale)}</p>
+                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]" set:html={pickText(h, locale)} />
               ))}
             </div>
           </li>
@@ -115,9 +115,10 @@ const btnCls =
               <div>
                 <p class="text-[15px] font-medium text-[var(--text-primary)]">{pickText(item.role, locale)}</p>
                 <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(item.organization, locale)}</p>
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">
-                  {pickText(item.description, locale)}
-                </p>
+                <p
+                  class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]"
+                  set:html={pickText(item.description, locale)}
+                />
               </div>
             </li>
           ))}

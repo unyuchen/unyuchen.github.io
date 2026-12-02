@@ -18,7 +18,8 @@ interface Props {
 const { locale, title, description, alternatePath } = Astro.props;
 const siteName = pickText(profile.name, locale);
 const pageTitle = title ? `${title} · ${siteName}` : `${siteName} — ${pickText(profile.headline, locale)}`;
-const metaDescription = description ?? pickText(profile.bioParagraphs[0], locale);
+const rawDescription = description ?? pickText(profile.bioParagraphs[0], locale);
+const metaDescription = rawDescription.replace(/<[^>]+>/g, '');
 const htmlLang = locale === 'zh' ? 'zh-CN' : 'en';
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 ---

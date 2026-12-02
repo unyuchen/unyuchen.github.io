@@ -62,8 +62,8 @@ export const profile: ProfileConfig = {
   statusBanner: null,
   bioParagraphs: [
     {
-      en: 'I am an M.Sc. student in Artificial Intelligence at the University of Macau, advised by Prof. Gaojie Jin, where I also serve as a Research Assistant and Teaching Assistant. Previously, I received my B.Eng. in Artificial Intelligence from Shandong Agricultural University.',
-      zh: '我目前就读于澳门大学人工智能专业（硕士在读），师从金高杰教授，并同时担任科研助理与教学助理。此前，我本科毕业于山东农业大学人工智能专业。',
+      en: 'I am an M.Sc. student in Artificial Intelligence at the University of Macau, advised by <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>, where I also serve as a Research Assistant and Teaching Assistant. Previously, I received my B.Eng. in Artificial Intelligence from Shandong Agricultural University.',
+      zh: '我目前就读于澳门大学人工智能专业（硕士在读），师从<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>，并同时担任科研助理与教学助理。此前，我本科毕业于山东农业大学人工智能专业。',
     },
     {
       en: 'My research focuses on Trustworthy AI, Reinforcement Learning, and Multimodal Learning. I am interested in developing reliable, aligned, and generalizable intelligent systems that perform safely and effectively across complex real-world modalities.',
