@@ -52,8 +52,8 @@ export const education: EducationItem[] = [
         zh: '导师：<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a> · 担任科研助理（RA）与教学助理（TA）',
       },
       {
-        en: 'Research Focus: Trustworthy AI, Reinforcement Learning, and Multimodal Learning',
-        zh: '研究方向：可信人工智能（Trustworthy AI）、强化学习、多模态学习',
+        en: 'Research Focus: Trustworthy AI (with broader interests in Reinforcement Learning and Multimodal Learning)',
+        zh: '课题方向：可信人工智能（Trustworthy AI）；同时关注强化学习与多模态学习',
       },
     ],
   },
@@ -93,8 +93,8 @@ export const experiences: ExperienceItem[] = [
     type: 'research',
     highlights: [
       {
-        en: 'Conducting graduate research on Trustworthy AI, Reinforcement Learning, and Multimodal Learning under the supervision of <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>.',
-        zh: '在<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>指导下开展可信人工智能（Trustworthy AI）、强化学习与多模态学习方向的研究工作。',
+        en: 'Conducting research on Trustworthy AI under the supervision of <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>.',
+        zh: '在<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>指导下开展可信人工智能（Trustworthy AI）方向的研究工作。',
       },
     ],
   },
