@@ -41,7 +41,7 @@ export interface ProfileConfig {
 export const profile: ProfileConfig = {
   name: {
     en: 'Yuchen Liu',
-    zh: '刘钰宸 (Yuchen Liu)',
+    zh: '刘钰宸',
   },
   highlightAuthorNames: ['Yuchen Liu', 'Yuchen Liu*', 'Y. Liu', 'Liu, Yuchen', '刘钰宸'],
   headline: {

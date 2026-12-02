@@ -23,8 +23,8 @@ const filters = [
 ---
 
 <BaseLayout locale={locale} title={ui.publications.title} description={ui.publications.subtitle}>
-  <header class="border-b border-[var(--border-hairline)] pb-6">
-    <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+  <header>
+    <h1 class="text-[1.75rem] font-semibold tracking-tight text-[var(--text-primary)]">
       {ui.publications.title}
     </h1>
     <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.publications.subtitle}</p>
@@ -51,7 +51,7 @@ const filters = [
 
   {
     publications.length === 0 ? (
-      <div class="mt-8 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <div class="mt-10 border-l-2 border-[var(--border-hairline)] pl-4 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
         {locale === 'zh'
           ? '目前正在推进可信人工智能（Trustworthy AI）、强化学习与多模态学习方向的研究工作，相关论文与预印本将于后续更新。'
           : 'Research manuscripts in Trustworthy AI, Reinforcement Learning, and Multimodal Learning are currently in progress. Publications and preprints will be updated here soon.'}

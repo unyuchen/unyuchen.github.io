@@ -160,7 +160,7 @@ export const awards: AwardItem[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: { en: 'Programming Languages', zh: '编程语言' },
+    category: { en: 'Languages', zh: '编程语言' },
     items: ['Python', 'C++'],
   },
   {
@@ -173,9 +173,44 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const serviceItems: LocalizedText[] = [
+export interface LeadershipItem {
+  role: LocalizedText;
+  organization: LocalizedText;
+  period: string;
+  description: LocalizedText;
+}
+
+export const leadershipItems: LeadershipItem[] = [
   {
-    en: 'Teaching Assistant: 2026-1-CISC7404-002 — Special Topics in Artificial Intelligence (Trustworthy AI), University of Macau',
-    zh: '课程助教：澳门大学 2026-1-CISC7404-002《Special Topics in Artificial Intelligence (Trustworthy AI)》',
+    role: {
+      en: 'Campus Ambassador',
+      zh: '校园大使（Campus Ambassador）',
+    },
+    organization: {
+      en: 'Faculty of Information Science and Computing & Faculty of Engineering, University of Macau',
+      zh: '澳门大学 信息学院与工学院',
+    },
+    period: '2026.08 – Present',
+    description: {
+      en: 'Coordinated graduate admissions promotion and inter-university outreach across 30+ Project 985 and 211 universities in Mainland China, supervised by Ms. Grace Ka Man Chio.',
+      zh: '在赵家雯老师指导下负责研究生招生宣传与高校外联，累计对接联系内地 30 余所 985、211 高校。',
+    },
+  },
+  {
+    role: {
+      en: 'House Tutor',
+      zh: '研究生宿舍导师（House Tutor）',
+    },
+    organization: {
+      en: 'Postgraduate House (PGH), University of Macau',
+      zh: '澳门大学 研究生宿舍（PGH）',
+    },
+    period: '2026.08 – Present',
+    description: {
+      en: 'Co-organized 2 residential community events, assisted with daily hall operations, and mediated interpersonal conflicts among postgraduate residents.',
+      zh: '协助策划并举办 2 场研究生社区活动，参与宿舍日常服务管理并协调化解住宿生矛盾。',
+    },
   },
 ];
+
+export const serviceItems: LocalizedText[] = [];

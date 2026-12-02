@@ -47,7 +47,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
   </head>
   <body class="flex min-h-screen flex-col antialiased selection:bg-blue-500/20 selection:text-blue-700 dark:selection:text-blue-300">
     <Header locale={locale} alternatePath={alternatePath} />
-    <main class="mx-auto w-full max-w-4xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
+    <main class="mx-auto w-full max-w-3xl flex-1 px-6 py-14 sm:py-20">
       <slot />
     </main>
     <Footer locale={locale} />

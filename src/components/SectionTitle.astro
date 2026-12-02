@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { title, href, linkLabel } = Astro.props;
+---
+
+<div class="mb-6 flex items-center gap-4">
+  <h2 class="shrink-0 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+    {title}
+  </h2>
+  <span class="h-px flex-1 bg-[var(--border-hairline)]" aria-hidden="true"></span>
+  {
+    href && (
+      <a href={href} class="academic-link shrink-0 text-xs">
+        {linkLabel} →
+      </a>
+    )
+  }
+</div>

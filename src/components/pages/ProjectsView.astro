@@ -21,8 +21,8 @@ const filters = [
 ---
 
 <BaseLayout locale={locale} title={ui.projects.title} description={ui.projects.subtitle}>
-  <header class="border-b border-[var(--border-hairline)] pb-6">
-    <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+  <header>
+    <h1 class="text-[1.75rem] font-semibold tracking-tight text-[var(--text-primary)]">
       {ui.projects.title}
     </h1>
     <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.projects.subtitle}</p>
@@ -49,7 +49,7 @@ const filters = [
 
   {
     projects.length === 0 ? (
-      <div class="mt-8 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <div class="mt-10 border-l-2 border-[var(--border-hairline)] pl-4 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
         {locale === 'zh'
           ? '科研与工程项目正在整理中，后续将陆续开源并更新于此。'
           : 'Research artifacts and engineering projects are currently being curated and will be added here soon.'}
