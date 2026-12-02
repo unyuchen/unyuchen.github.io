@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/ui';
+import { getUi, localizedPath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === locale)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+function slugFromId(id: string): string {
+  return id.replace(/^(en|zh)\//, '').replace(/\.md$/, '');
+}
+---
+
+<BaseLayout locale={locale} title={ui.blog.title} description={ui.blog.subtitle}>
+  <header class="border-b border-[var(--border-hairline)] pb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+      {ui.blog.title}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.blog.subtitle}</p>
+  </header>
+
+  {
+    posts.length === 0 ? (
+      <p class="mt-8 text-sm text-[var(--text-muted)]">{ui.blog.noPosts}</p>
+    ) : (
+      <div class="mt-8 space-y-5">
+        {posts.map((post) => {
+          const slug = slugFromId(post.id);
+          const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+          return (
+            <article class="group rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--accent)]">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+                <time datetime={dateStr}>{dateStr}</time>
+                <span>·</span>
+                <span>
+                  {post.data.readingMinutes} {ui.blog.minRead}
+                </span>
+              </div>
+
+              <h2 class="mt-2 text-lg font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                <a href={localizedPath(locale, `blog/${slug}`)}>{post.data.title}</a>
+              </h2>
+
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {post.data.description}
+              </p>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  {post.data.tags.map((tag) => (
+                    <span class="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs text-[var(--text-muted)]">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                <a href={localizedPath(locale, `blog/${slug}`)} class="academic-link text-xs font-medium">
+                  {ui.blog.readMore} →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,47 @@
+<script is:inline>
+  (function () {
+    if (window.__pubInteractionsBound) return;
+    window.__pubInteractionsBound = true;
+
+    document.addEventListener('click', async (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const toggleBtn = target.closest('.toggle-panel-btn');
+      if (toggleBtn) {
+        const panelId = toggleBtn.getAttribute('data-target');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.classList.toggle('hidden');
+        }
+        return;
+      }
+
+      const copyBtn = target.closest('.copy-bibtex-btn');
+      if (copyBtn) {
+        const bibtex = copyBtn.getAttribute('data-bibtex') || '';
+        const defaultLabel = copyBtn.getAttribute('data-label-default') || 'Copy BibTeX';
+        const copiedLabel = copyBtn.getAttribute('data-label-copied') || 'Copied!';
+        try {
+          await navigator.clipboard.writeText(bibtex);
+          copyBtn.textContent = copiedLabel;
+          setTimeout(() => {
+            copyBtn.textContent = defaultLabel;
+          }, 1600);
+        } catch {
+          // Fallback for restricted clipboard environments
+          const textarea = document.createElement('textarea');
+          textarea.value = bibtex;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          copyBtn.textContent = copiedLabel;
+          setTimeout(() => {
+            copyBtn.textContent = defaultLabel;
+          }, 1600);
+        }
+      }
+    });
+  })();
+</script>

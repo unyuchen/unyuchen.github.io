@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationItem from '../PublicationItem.astro';
+import PubInteractions from '../PubInteractions.astro';
+import type { Locale } from '../../i18n/ui';
+import { getUi } from '../../i18n/utils';
+import { publications } from '../../data/publications';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const filters = [
+  { id: 'all', label: ui.publications.filterAll },
+  { id: 'selected', label: ui.publications.filterSelected },
+  { id: 'conference', label: ui.publications.filterConference },
+  { id: 'preprint', label: ui.publications.filterPreprint },
+];
+---
+
+<BaseLayout locale={locale} title={ui.publications.title} description={ui.publications.subtitle}>
+  <header class="border-b border-[var(--border-hairline)] pb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+      {ui.publications.title}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.publications.subtitle}</p>
+
+    <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter publications">
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            class="pub-filter-btn filter-btn cursor-pointer rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            data-filter={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </header>
+
+  <div class="mt-8 space-y-10" id="publications-list">
+    {
+      years.map((year) => {
+        const yearPubs = publications.filter((p) => p.year === year);
+        return (
+          <section class="pub-year-group" data-year={year}>
+            <h2 class="mb-4 font-mono text-sm font-semibold tracking-wider text-[var(--text-muted)]">
+              {year}
+            </h2>
+            <div class="space-y-4">
+              {yearPubs.map((pub) => (
+                <PublicationItem pub={pub} locale={locale} />
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <p id="pub-empty-msg" class="mt-8 hidden text-sm text-[var(--text-muted)]">
+    {ui.publications.empty}
+  </p>
+
+  <PubInteractions />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.pub-filter-btn');
+    const items = document.querySelectorAll('.pub-item');
+    const groups = document.querySelectorAll('.pub-year-group');
+    const emptyMsg = document.getElementById('pub-empty-msg');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+        let visibleTotal = 0;
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          const selected = item.getAttribute('data-selected') === 'true';
+          const show =
+            filter === 'all' ||
+            (filter === 'selected' && selected) ||
+            cat === filter;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleTotal++;
+        });
+
+        groups.forEach((group) => {
+          const hasVisible = group.querySelectorAll('.pub-item:not(.hidden)').length > 0;
+          group.classList.toggle('hidden', !hasVisible);
+        });
+
+        if (emptyMsg) {
+          emptyMsg.classList.toggle('hidden', visibleTotal > 0);
+        }
+      });
+    });
+  })();
+</script>

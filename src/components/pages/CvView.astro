@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/ui';
+import { getUi, pickText, withBase } from '../../i18n/utils';
+import { profile } from '../../data/profile';
+import { awards, education, experiences, serviceItems, skillGroups } from '../../data/experience';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const hasAcademicPdf = Boolean(profile.academicCvUrl);
+const hasIndustryPdf = Boolean(profile.industryResumeUrl);
+---
+
+<BaseLayout locale={locale} title={ui.cv.title} description={ui.cv.subtitle}>
+  <header class="border-b border-[var(--border-hairline)] pb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+      {ui.cv.title}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.cv.subtitle}</p>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+      {
+        hasAcademicPdf ? (
+          <a
+            href={withBase(profile.academicCvUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-lg bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] transition-opacity hover:opacity-85"
+          >
+            {ui.cv.academicCvBtn} ↗
+          </a>
+        ) : (
+          <span class="inline-flex items-center rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-muted)]">
+            {ui.cv.academicCvBtn}
+          </span>
+        )
+      }
+      {
+        hasIndustryPdf ? (
+          <a
+            href={withBase(profile.industryResumeUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            {ui.cv.industryResumeBtn} ↗
+          </a>
+        ) : (
+          <span class="inline-flex items-center rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-muted)]">
+            {ui.cv.industryResumeBtn}
+          </span>
+        )
+      }
+    </div>
+
+    {
+      (!hasAcademicPdf || !hasIndustryPdf) && (
+        <p class="mt-3 text-xs text-[var(--text-muted)]">{ui.cv.pdfPendingHint}</p>
+      )
+    }
+  </header>
+
+  <!-- Education -->
+  <section class="mt-9">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      {ui.cv.educationTitle}
+    </h2>
+    <div class="mt-4 space-y-4">
+      {
+        education.map((edu) => (
+          <article class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                {pickText(edu.school, locale)}
+              </h3>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</span>
+            </div>
+            <p class="mt-1 text-sm font-medium text-[var(--accent)]">
+              {pickText(edu.degree, locale)}
+              <span class="font-normal text-[var(--text-muted)]"> · {pickText(edu.location, locale)}</span>
+            </p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
+              {edu.details.map((d) => <li>{pickText(d, locale)}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Research & Industry Experience -->
+  <section class="mt-11">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      {ui.cv.experienceTitle}
+    </h2>
+    <div class="mt-4 space-y-4">
+      {
+        experiences.map((exp) => (
+          <article class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-semibold text-[var(--text-primary)]">
+                  {pickText(exp.role, locale)}
+                </h3>
+                <span class="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                  {exp.type === 'research' ? (locale === 'zh' ? '科研' : 'Research') : (locale === 'zh' ? '工业界' : 'Industry')}
+                </span>
+              </div>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{exp.period}</span>
+            </div>
+            <p class="mt-1 text-sm text-[var(--text-secondary)]">
+              {pickText(exp.organization, locale)} · <span class="text-[var(--text-muted)]">{pickText(exp.location, locale)}</span>
+            </p>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {exp.highlights.map((h) => <li>{pickText(h, locale)}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Awards & Honors -->
+  <section class="mt-11">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      {ui.cv.awardsTitle}
+    </h2>
+    <div class="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
+      <ul class="divide-y divide-[var(--border-hairline)]">
+        {
+          awards.map((award) => (
+            <li class="flex flex-col justify-between gap-1 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline">
+              <div class="flex items-baseline gap-3">
+                <span class="w-12 shrink-0 font-mono text-xs font-medium text-[var(--text-muted)]">
+                  {award.year}
+                </span>
+                <span class="text-sm font-medium text-[var(--text-primary)]">
+                  {pickText(award.title, locale)}
+                </span>
+              </div>
+              <span class="pl-15 text-xs text-[var(--text-muted)] sm:pl-0">
+                {pickText(award.issuer, locale)}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section class="mt-11">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      {ui.cv.skillsTitle}
+    </h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      {
+        skillGroups.map((group) => (
+          <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              {pickText(group.category, locale)}
+            </h3>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span class="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Academic Service & Teaching -->
+  <section class="mt-11">
+    <h2 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+      {ui.cv.serviceTitle}
+    </h2>
+    <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[var(--text-secondary)]">
+      {serviceItems.map((item) => <li>{pickText(item, locale)}</li>)}
+    </ul>
+  </section>
+</BaseLayout>
