@@ -11,43 +11,27 @@ export interface NewsItem {
 
 export const newsItems: NewsItem[] = [
   {
-    date: '2026.10',
-    tag: 'paper',
+    date: '2026.11',
+    tag: 'award',
     content: {
-      en: 'One first-author paper on adaptive KV-cache compression was accepted to NeurIPS 2026 (Spotlight).',
-      zh: '一作论文（自适应 KV-Cache 压缩方向）被 NeurIPS 2026 录用为 Spotlight 报告。',
+      en: 'Won Second Runner-up (3rd Place) in the 6th Guangdong-Hong Kong-Macao College Students Data Analysis Competition on Public Governance ("Zhugong Cup").',
+      zh: '荣获第六届粤港澳大学生公共治理数据分析大赛（“筑工杯”）季军。',
     },
   },
   {
     date: '2026.08',
     tag: 'career',
     content: {
-      en: 'Concluded my summer research internship on distributed LLM serving at Frontier AI Lab.',
-      zh: '顺利结束在 Frontier AI Lab 分布式大模型推理团队的暑期科研实习。',
+      en: 'Enrolled as an M.Sc. student in Artificial Intelligence at the University of Macau, joined Prof. Gaojie Jin\'s research group, and began serving as a Research Assistant (RA) and Teaching Assistant (TA).',
+      zh: '入学澳门大学攻读人工智能硕士，加入金高杰教授课题组，并担任科研助理（RA）与教学助理（TA）。',
     },
   },
   {
-    date: '2026.05',
-    tag: 'paper',
+    date: '2026.06',
+    tag: 'career',
     content: {
-      en: 'Released our open-source speculative decoding benchmark & runtime toolkit (1.2k+ GitHub stars).',
-      zh: '开源投机解码基准测试与推理运行时工具库，获得 1.2k+ GitHub Stars。',
-    },
-  },
-  {
-    date: '2026.01',
-    tag: 'paper',
-    content: {
-      en: 'One paper on verifiable multi-step reasoning accepted to ICLR 2026.',
-      zh: '关于可验证多步推理的论文被 ICLR 2026 正式录用。',
-    },
-  },
-  {
-    date: '2025.10',
-    tag: 'award',
-    content: {
-      en: 'Awarded the National Graduate Scholarship (Top 2%).',
-      zh: '获评研究生国家奖学金（专业前 2%）。',
+      en: 'Graduated with a B.Eng. in Artificial Intelligence from Shandong Agricultural University.',
+      zh: '本科毕业于山东农业大学人工智能专业。',
     },
   },
 ];

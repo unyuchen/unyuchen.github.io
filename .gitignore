@@ -21,3 +21,6 @@ pnpm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Personal / Private local folders (never push to public repo)
+transcript_submission/

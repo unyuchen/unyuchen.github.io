@@ -40,57 +40,45 @@ export interface ProfileConfig {
 
 export const profile: ProfileConfig = {
   name: {
-    en: 'Alex Lin',
-    zh: '林知行 (Alex Lin)',
+    en: 'Yuchen Liu',
+    zh: '刘钰宸 (Yuchen Liu)',
   },
-  highlightAuthorNames: ['Alex Lin', 'Alex Lin*', 'Z. Lin', 'Zhixing Lin'],
+  highlightAuthorNames: ['Yuchen Liu', 'Yuchen Liu*', 'Y. Liu', 'Liu, Yuchen', '刘钰宸'],
   headline: {
-    en: 'M.S. Student in Computer Science · AI Systems & Reasoning',
-    zh: '计算机科学硕士研究生 · 人工智能系统与推理方向',
+    en: 'M.Sc. Student in Artificial Intelligence · Research & Teaching Assistant',
+    zh: '人工智能硕士研究生 · 科研助理 / 教学助理',
   },
   affiliation: {
-    en: 'Department of Computer Science, Example University',
-    zh: '示例大学 计算机科学与技术系',
+    en: 'University of Macau',
+    zh: '澳门大学 人工智能专业',
   },
   location: {
-    en: 'Beijing / Open to Global Relocation',
-    zh: '北京 · 接受全球攻博与工作地点',
+    en: 'Macau, China',
+    zh: '中国 · 澳门',
   },
-  emailUser: 'alex.lin',
-  emailDomain: 'example.edu',
-  avatar: '/images/avatar-placeholder.svg',
-  statusBanner: {
-    en: 'Actively applying for Fall 2027 Ph.D. positions in ML Systems / Efficient LLMs, and open to Research Scientist / MLE roles.',
-    zh: '正在申请 2027 秋季 CS / AI 方向博士（关注高效大模型与机器学习系统），同时开放科研实习与算法/系统工程师机会。',
-  },
+  emailUser: 'liu.yuchen',
+  emailDomain: 'connect.um.edu.mo',
+  avatar: '/images/avatar.jpg',
+  statusBanner: null,
   bioParagraphs: [
     {
-      en: 'I am a final-year M.S. student in Computer Science at Example University, advised by Prof. Jane Doe in the Intelligent Systems Lab. Previously, I received my B.Eng. in Computer Science with Highest Honors.',
-      zh: '我目前就读于示例大学计算机科学与技术系（硕士研究生），在智能系统实验室师从 Jane Doe 教授。此前，我以荣誉毕业生身份获得计算机科学与技术工学学士学位。',
+      en: 'I am an M.Sc. student in Artificial Intelligence at the University of Macau, advised by Prof. Gaojie Jin, where I also serve as a Research Assistant and Teaching Assistant. Previously, I received my B.Eng. in Artificial Intelligence from Shandong Agricultural University.',
+      zh: '我目前就读于澳门大学人工智能专业（硕士在读），师从金高杰教授，并同时担任科研助理与教学助理。此前，我本科毕业于山东农业大学人工智能专业。',
     },
     {
-      en: 'My research lies at the intersection of efficient foundation models, structured reasoning, and machine learning systems. I am passionate about designing theoretically grounded algorithms and building open-source inference engines that make frontier AI models faster, verifiable, and accessible.',
-      zh: '我的研究聚焦于高效基础模型、结构化推理与机器学习系统的交叉领域。我致力于将严谨的算法设计与高性能开源推理系统结合，使前沿大模型更加高效、可验证且易于部署。',
-    },
-    {
-      en: 'Beyond research, I enjoy systems programming in C++/Rust and Python, and have interned on large-scale LLM inference infrastructure teams.',
-      zh: '在科研之外，我热衷于 C++ / Rust / Python 系统工程实践，并曾在大规模大模型推理基础设施团队担任研发实习生。',
+      en: 'My research focuses on Trustworthy AI, Reinforcement Learning, and Multimodal Learning. I am interested in developing reliable, aligned, and generalizable intelligent systems that perform safely and effectively across complex real-world modalities.',
+      zh: '我的研究方向主要聚焦于可信人工智能（Trustworthy AI）、强化学习（Reinforcement Learning）与多模态学习（Multimodal Learning），致力于构建在复杂多模态场景下更加可靠、安全且具备强泛化能力的智能系统。',
     },
   ],
   researchInterests: [
-    { en: 'Efficient LLM Inference & Systems', zh: '高效大模型推理与机器学习系统' },
-    { en: 'Test-Time Compute & Structured Reasoning', zh: '测试时计算与结构化推理' },
-    { en: 'Sparse Attention & Quantization', zh: '稀疏注意力与低比特量化' },
-    { en: 'Verifiable Code & Agent Workflows', zh: '可验证代码生成与智能体工作流' },
+    { en: 'Trustworthy AI & Alignment', zh: '可信人工智能与模型对齐' },
+    { en: 'Reinforcement Learning', zh: '强化学习（RL）' },
+    { en: 'Multimodal Learning', zh: '多模态学习' },
   ],
   academicCvUrl: '',
   industryResumeUrl: '',
   socials: [
-    { label: 'Google Scholar', href: 'https://scholar.google.com/', icon: 'scholar' },
     { label: 'GitHub', href: 'https://github.com/unyuchen', icon: 'github' },
-    { label: 'arXiv', href: 'https://arxiv.org/', icon: 'arxiv' },
-    { label: 'ORCID', href: 'https://orcid.org/', icon: 'orcid' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'linkedin' },
   ],
   lastUpdated: '2026-12',
 };

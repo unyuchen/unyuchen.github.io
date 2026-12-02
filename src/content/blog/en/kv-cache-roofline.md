@@ -6,6 +6,7 @@ tags: ["LLM Systems", "Inference", "Math"]
 lang: "en"
 translationSlug: "kv-cache-roofline"
 readingMinutes: 4
+draft: true
 ---
 
 During autoregressive decoding, generating a single token requires attending over all previously cached keys and values. Even on modern GPUs with massive tensor-core throughput, decode latency is almost always **memory-bandwidth bound** rather than compute bound.

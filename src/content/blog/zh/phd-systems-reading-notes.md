@@ -6,6 +6,7 @@ tags: ["科研方法", "性能评测", "系统工程"]
 lang: "zh"
 translationSlug: "phd-systems-reading-notes"
 readingMinutes: 3
+draft: true
 ---
 
 高质量的系统研究离不开严谨的性能测量习惯。无论是准备顶会投稿还是排查线上性能回退，细微的测量疏漏都可能让实验结论偏差 20% 以上。

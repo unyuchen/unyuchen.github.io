@@ -27,25 +27,39 @@ const filters = [
     </h1>
     <p class="mt-2 text-sm text-[var(--text-secondary)]">{ui.projects.subtitle}</p>
 
-    <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-      {
-        filters.map((f, idx) => (
-          <button
-            type="button"
-            class="project-filter-btn filter-btn cursor-pointer rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            data-filter={f.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {f.label}
-          </button>
-        ))
-      }
-    </div>
+    {
+      projects.length > 0 && (
+        <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {
+            filters.map((f, idx) => (
+              <button
+                type="button"
+                class="project-filter-btn filter-btn cursor-pointer rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                data-filter={f.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+      )
+    }
   </header>
 
-  <div class="mt-8 grid gap-5 sm:grid-cols-2">
-    {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
-  </div>
+  {
+    projects.length === 0 ? (
+      <div class="mt-8 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
+        {locale === 'zh'
+          ? '科研与工程项目正在整理中，后续将陆续开源并更新于此。'
+          : 'Research artifacts and engineering projects are currently being curated and will be added here soon.'}
+      </div>
+    ) : (
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+      </div>
+    )
+  }
 </BaseLayout>
 
 <script is:inline>

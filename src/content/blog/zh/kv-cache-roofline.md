@@ -6,6 +6,7 @@ tags: ["大模型系统", "推理优化", "公式推导"]
 lang: "zh"
 translationSlug: "kv-cache-roofline"
 readingMinutes: 4
+draft: true
 ---
 
 在大语言模型的自回归解码阶段，每生成一个新 token，都需要对历史上下文中缓存的所有 Key 和 Value 进行注意力计算。即使在 Tensor Core 算力极高的现代 GPU 上，解码延迟几乎总是受限于 **显存带宽（Memory-Bandwidth Bound）**，而非算力。

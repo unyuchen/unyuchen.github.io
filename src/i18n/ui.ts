@@ -81,7 +81,7 @@ export const UI_STRINGS = {
       backToList: 'Back to all notes',
       minRead: 'min read',
       onThisPage: 'On this page',
-      noPosts: 'No notes published yet.',
+      noPosts: 'Research notes on Trustworthy AI, Reinforcement Learning, and Multimodal Learning are coming soon.',
     },
     footer: {
       builtWith: 'Built with Astro · Hosted on GitHub Pages',
@@ -161,7 +161,7 @@ export const UI_STRINGS = {
       backToList: '返回笔记列表',
       minRead: '分钟阅读',
       onThisPage: '目录',
-      noPosts: '暂无已发布的笔记。',
+      noPosts: '可信人工智能、强化学习与多模态学习相关科研笔记正在整理中，敬请期待。',
     },
     footer: {
       builtWith: '基于 Astro 构建 · 托管于 GitHub Pages',

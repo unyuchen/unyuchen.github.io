@@ -34,128 +34,89 @@ export interface SkillGroup {
 export const education: EducationItem[] = [
   {
     school: {
-      en: 'Example University',
-      zh: '示例大学',
+      en: 'University of Macau',
+      zh: '澳门大学',
     },
     degree: {
-      en: 'M.S. in Computer Science',
-      zh: '计算机科学与技术 · 工学硕士',
+      en: 'M.Sc. in Artificial Intelligence',
+      zh: '人工智能专业 · 硕士（在读）',
     },
-    period: '2024.09 – 2027.06 (Expected)',
+    period: '2026.08 – Present',
     location: {
-      en: 'Beijing, China',
-      zh: '中国 · 北京',
+      en: 'Macau, China',
+      zh: '中国 · 澳门',
     },
     details: [
       {
-        en: 'GPA: 3.92 / 4.00 · Advisor: Prof. Jane Doe (Intelligent Systems Lab)',
-        zh: 'GPA: 3.92 / 4.00 · 导师：Jane Doe 教授（智能系统实验室）',
+        en: 'Advisor: Prof. Gaojie Jin · Roles: Research Assistant (RA) & Teaching Assistant (TA)',
+        zh: '导师：金高杰教授 · 担任科研助理（RA）与教学助理（TA）',
       },
       {
-        en: 'Thesis Focus: Memory-Efficient Inference and Verifiable Reasoning for Large Language Models',
-        zh: '学位论文方向：面向大语言模型的内存高效推理与可验证推理机制',
+        en: 'Research Focus: Trustworthy AI, Reinforcement Learning, and Multimodal Learning',
+        zh: '研究方向：可信人工智能（Trustworthy AI）、强化学习、多模态学习',
       },
     ],
   },
   {
     school: {
-      en: 'Example University',
-      zh: '示例大学',
+      en: 'Shandong Agricultural University',
+      zh: '山东农业大学',
     },
     degree: {
-      en: 'B.Eng. in Computer Science and Technology (Highest Honors)',
-      zh: '计算机科学与技术 · 工学学士（荣誉毕业生）',
+      en: 'B.Eng. in Artificial Intelligence',
+      zh: '人工智能专业 · 工学学士',
     },
-    period: '2020.09 – 2024.06',
+    period: '2022.09 – 2026.06',
     location: {
-      en: 'Beijing, China',
-      zh: '中国 · 北京',
+      en: "Tai'an, Shandong, China",
+      zh: '中国 · 山东泰安',
     },
-    details: [
-      {
-        en: 'GPA: 3.95 / 4.00 (Rank: 3 / 160)',
-        zh: 'GPA: 3.95 / 4.00（专业排名 3 / 160）',
-      },
-      {
-        en: 'Core Coursework: Machine Learning, Operating Systems, Compilers, Distributed Systems, Convex Optimization',
-        zh: '核心课程：机器学习、操作系统、编译原理、分布式系统、凸优化',
-      },
-    ],
+    details: [],
   },
 ];
 
 export const experiences: ExperienceItem[] = [
   {
     organization: {
-      en: 'Frontier AI Lab — Inference Infrastructure Group',
-      zh: 'Frontier AI Lab · 推理基础设施团队',
+      en: "Prof. Gaojie Jin's Research Lab, University of Macau",
+      zh: '澳门大学 金高杰教授课题组',
     },
     role: {
-      en: 'Research & Systems Engineering Intern',
-      zh: '科研与系统研发实习生',
+      en: 'Research Assistant (RA)',
+      zh: '科研助理（RA）',
     },
-    period: '2026.05 – 2026.08',
+    period: '2026.08 – Present',
     location: {
-      en: 'Shanghai / Remote',
-      zh: '上海 / 远程',
-    },
-    type: 'industry',
-    highlights: [
-      {
-        en: 'Designed a prefix-cache-aware speculative decoding scheduler deployed on a 64-GPU internal testbed, cutting P99 decode latency by 38%.',
-        zh: '设计并实现前缀缓存感知的投机解码调度器，在 64 卡内部集群上将 P99 解码延迟降低 38%。',
-      },
-      {
-        en: 'Authored fused Triton verification kernels and contributed benchmark suites back to the open-source ecosystem.',
-        zh: '编写融合 Triton 验证算子，并将评测基准套件回馈至开源社区。',
-      },
-    ],
-  },
-  {
-    organization: {
-      en: 'Intelligent Systems Lab, Example University',
-      zh: '示例大学 智能系统实验室',
-    },
-    role: {
-      en: 'Graduate Research Assistant',
-      zh: '研究生科研助理',
-    },
-    period: '2024.09 – Present',
-    location: {
-      en: 'Beijing, China',
-      zh: '中国 · 北京',
+      en: 'Macau, China',
+      zh: '中国 · 澳门',
     },
     type: 'research',
     highlights: [
       {
-        en: 'Leading projects on adaptive KV-cache eviction and verifiable test-time search, resulting in publications at NeurIPS 2026 and ICLR 2026.',
-        zh: '主导自适应 KV-Cache 淘汰与可验证测试时搜索课题，成果发表于 NeurIPS 2026 与 ICLR 2026。',
-      },
-      {
-        en: 'Mentored 3 undergraduate students on Triton kernel optimization and reproducible evaluation pipelines.',
-        zh: '指导 3 名本科生开展 Triton 算子优化与可复现评测流水线建设。',
+        en: 'Conducting graduate research on Trustworthy AI, Reinforcement Learning, and Multimodal Learning under the supervision of Prof. Gaojie Jin.',
+        zh: '在金高杰教授指导下开展可信人工智能（Trustworthy AI）、强化学习与多模态学习方向的研究工作。',
       },
     ],
   },
   {
     organization: {
-      en: 'CloudScale Systems Inc.',
-      zh: 'CloudScale 系统有限公司',
+      en: 'University of Macau',
+      zh: '澳门大学',
     },
     role: {
-      en: 'Software Engineering Intern (Core Runtime)',
-      zh: '软件工程实习生（核心运行时团队）',
+      en: 'Teaching Assistant (TA)',
+      zh: '教学助理（TA）',
     },
-    period: '2023.07 – 2023.10',
+    period: '2026.08 – Present',
     location: {
-      en: 'Shenzhen, China',
-      zh: '中国 · 深圳',
+      en: 'Macau, China',
+      zh: '中国 · 澳门',
     },
-    type: 'industry',
+    type: 'research',
     highlights: [
       {
-        en: 'Optimized lock-free ring buffers and telemetry batching in Rust/C++, reducing tail CPU overhead by 22% under peak load.',
-        zh: '使用 Rust/C++ 优化无锁环形缓冲区与监控批处理链路，在峰值负载下将尾部 CPU 开销降低 22%。',
+        en: 'Teaching Assistant for CISC7404-002: Special Topics in Artificial Intelligence (Trustworthy AI), Semester 1, 2026.',
+        zh: '担任课程 2026-1-CISC7404-002《人工智能专题：可信人工智能（Special Topics in Artificial Intelligence: Trustworthy AI）》教学助理。',
       },
     ],
   },
@@ -163,47 +124,36 @@ export const experiences: ExperienceItem[] = [
 
 export const awards: AwardItem[] = [
   {
-    year: '2026',
+    year: '2026.11',
     title: {
-      en: 'NeurIPS 2026 Spotlight Paper',
-      zh: 'NeurIPS 2026 Spotlight 亮点论文',
+      en: 'Second Runner-up (3rd Place), 6th Guangdong-Hong Kong-Macao College Students Data Analysis Competition on Public Governance ("Zhugong Cup")',
+      zh: '第六届粤港澳大学生公共治理数据分析大赛（“筑工杯”）季军',
     },
     issuer: {
-      en: 'NeurIPS Foundation',
-      zh: 'NeurIPS 组委会',
+      en: 'Guangdong-Hong Kong-Macao Public Governance Competition',
+      zh: '粤港澳大学生公共治理数据分析大赛组委会',
     },
   },
   {
-    year: '2025',
+    year: '2026',
     title: {
-      en: 'National Graduate Scholarship (Top 2%)',
-      zh: '研究生国家奖学金（前 2%）',
+      en: "Full Master's Funding (Graduate Assistantship)",
+      zh: '澳门大学硕士全额资助（Full Funding）',
     },
     issuer: {
-      en: 'Ministry of Education',
-      zh: '教育部',
+      en: 'University of Macau',
+      zh: '澳门大学',
     },
   },
   {
     year: '2024',
     title: {
-      en: 'Outstanding Undergraduate Thesis & Highest Honors Graduate',
-      zh: '优秀本科毕业论文 & 荣誉毕业生',
+      en: 'University Scholarship',
+      zh: '山东农业大学奖学金',
     },
     issuer: {
-      en: 'Example University',
-      zh: '示例大学',
-    },
-  },
-  {
-    year: '2023',
-    title: {
-      en: 'ICPC Regional Contest — Gold Medal',
-      zh: 'ICPC 国际大学生程序设计竞赛区域赛金奖',
-    },
-    issuer: {
-      en: 'ICPC Asia East Continent',
-      zh: 'ICPC 亚洲东大陆赛区',
+      en: 'Shandong Agricultural University',
+      zh: '山东农业大学',
     },
   },
 ];
@@ -211,25 +161,21 @@ export const awards: AwardItem[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: { en: 'Programming Languages', zh: '编程语言' },
-    items: ['Python', 'C++20', 'CUDA', 'Rust', 'TypeScript', 'Bash'],
+    items: ['Python', 'C++'],
   },
   {
-    category: { en: 'ML & Systems Frameworks', zh: '机器学习与系统框架' },
-    items: ['PyTorch', 'Triton', 'vLLM', 'SGLang', 'HuggingFace', 'NCCL', 'Nsight Compute'],
+    category: { en: 'AI & ML Frameworks', zh: '人工智能与深度学习框架' },
+    items: ['PyTorch', 'HuggingFace'],
   },
   {
-    category: { en: 'Infrastructure & Tooling', zh: '工程与基础设施' },
-    items: ['Linux', 'Docker', 'Kubernetes', 'Git', 'CMake', 'Prometheus', 'LaTeX'],
+    category: { en: 'Systems & Tooling', zh: '系统与科研工具' },
+    items: ['Linux', 'Git', 'LaTeX'],
   },
 ];
 
 export const serviceItems: LocalizedText[] = [
   {
-    en: 'Reviewer: NeurIPS 2026, ICLR 2026, ICML 2026, MLSys 2026',
-    zh: '审稿人：NeurIPS 2026、ICLR 2026、ICML 2026、MLSys 2026',
-  },
-  {
-    en: 'Teaching Assistant: CS 342 — Machine Learning Systems (Fall 2025), CS 201 — Operating Systems (Spring 2025)',
-    zh: '课程助教：CS 342《机器学习系统》（2025 秋）、CS 201《操作系统》（2025 春）',
+    en: 'Teaching Assistant: 2026-1-CISC7404-002 — Special Topics in Artificial Intelligence (Trustworthy AI), University of Macau',
+    zh: '课程助教：澳门大学 2026-1-CISC7404-002《Special Topics in Artificial Intelligence (Trustworthy AI)》',
   },
 ];
