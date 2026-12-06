@@ -25,19 +25,32 @@ export interface ProjectItem {
 }
 
 export const projects: ProjectItem[] = [
-  /*
-   * 后续整理好项目后，取消注释并按以下格式添加即可：
-   * {
-   *   id: 'project-slug',
-   *   name: { en: 'Project Name', zh: '项目名称' },
-   *   tagline: { en: 'One-line summary.', zh: '一句话简介。' },
-   *   description: { en: 'Detailed description...', zh: '详细描述...' },
-   *   period: '2026',
-   *   category: 'research', // 'research' | 'engineering' | 'opensource'
-   *   featured: true,       // 设为 true 会展示在首页
-   *   highlightMetric: { en: 'Key result or award', zh: '核心量化成果或奖项' },
-   *   techStack: ['Python', 'PyTorch'],
-   *   links: { code: 'https://github.com/unyuchen/...' },
-   * },
-   */
+  {
+    id: 'flash-l2sca',
+    name: {
+      en: 'flash-l2sca',
+      zh: 'flash-l2sca',
+    },
+    tagline: {
+      en: "Zero-Java, GPU/MPS-batched Python implementation of Lu (2010)'s Syntactic Complexity Analyzer powered by Stanford Stanza.",
+      zh: '基于 Stanford Stanza 的零 Java、GPU/MPS 分桶批处理句法复杂度分析器（Lu, 2010 纯 Python 重构）。',
+    },
+    description: {
+      en: 'Clean-room MIT-licensed Python micro-kernel (~500 LOC) translating all 12 Penn Treebank Tregex patterns and Collins (1999) head-percolation rules into O(N) native predicates, paired with hybrid CPU bulk tokenization and global length-sorted GPU/MPS batching.',
+      zh: '不到 500 行核心代码的 MIT 纯 Python 微内核：将原版 12 条宾大树库 Tregex 规则与 Collins (1999) 中心语顺位算法转化为微秒级原生谓词，结合 CPU 批量分词卸载与全局按句长分桶批处理，支持无头 Linux 服务器与大模型在线奖励评估。',
+    },
+    period: '2026',
+    category: 'opensource',
+    featured: true,
+    highlightMetric: {
+      en: '184×–519× speedup (41 min → 4s on 200 passages) · 100% parity with Stanford Tregex (r = 1.0000)',
+      zh: '184–519 倍端到端提速（200 篇文档从 41 分钟压至 4 秒级）· 与原版 Tregex 100% 零误差对齐 (r = 1.0000)',
+    },
+    techStack: ['Python', 'PyTorch', 'Stanford Stanza', 'CUDA / Apple MPS', 'PyPI'],
+    links: {
+      code: 'https://github.com/unyuchen/flash-l2sca',
+      demo: 'https://pypi.org/project/flash-l2sca/',
+      docs: '/blog/flash-l2sca/',
+    },
+  },
 ];
