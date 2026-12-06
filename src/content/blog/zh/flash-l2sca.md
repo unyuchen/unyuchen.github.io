@@ -191,16 +191,61 @@ def match_T1(node: RichNode) -> bool:
 
 ---
 
-## 5. 一键发车指南与学术引用规范
+## 5. 工程护城河：46 位自动化“考官函数”与 93.8% 代码覆盖率
 
-目前 `flash-l2sca` 已正式上线官方 PyPI 并按 MIT 协议开源，包含全部源码、11 项黄金句法树单测、60 篇多文体评测集、消融复现脚本、**单文件零配置 Google Colab 测速笔记本**以及 **Gradio 交互式网页应用**。
+做科研工具最怕“为了追求速度，不知不觉改歪了结果，或者遇到奇葩文本当场崩溃”。为了把正确性彻底锁死，我们没有停留在人工粘贴几句话肉眼检查，而是在 `tests/` 目录下编写了 **46 个自动化单元测试（“考官函数”）**，实测覆盖了核心代码库 **`93.8%` 的有效执行语句**（其中语法规则模块 `rules_lu2010.py` 覆盖率达 **`99.0%`**，命令行 `cli.py` 达 **`97.2%`**，结构化评分器达 **`100%`**）。
+
+每次修改代码敲下一句 `pytest`，电脑会在几秒钟内自动跑完这 46 道刁钻考题并核对标准答案。举两道真实的“考官函数”为例：
+
+**考题一：语言学“防掉坑”考官（严防把宾语从句里的 `and` 误判成独立主干）**
+
+```python
+def test_embedded_coordination_inside_sbar_guard_t1():
+    # 原句："She said that [I went home, and I slept]."
+    # 虽然内部有 and 并列，但全套在 that 宾语从句 (SBAR) 肚子里，整句只能算 1 个主干 (T=1)！
+    embedded_coord = (
+        "(ROOT (S (NP (PRP She)) (VP (VBD said) "
+        "(SBAR (IN that) (S (S (NP (PRP I)) (VP (VBD went) (ADVP (RB home)))) "
+        "(, ,) (CC and) (S (NP (PRP I)) (VP (VBD slept)))))) (. .)))"
+    )
+    res = analyze_bracketed_trees([embedded_coord])
+    assert res.counts["T"] == 1        # 严防误拆成 T=2
+    assert res.counts["C"] == 3        # 1 个外层主句 + 2 个内层并列从句
+    assert res.indices["C/T"] == 3.0   # 一旦算歪 0.001 当场红灯报警
+```
+
+**考题二：系统拼车“零漂移”与大模型脏数据抗压考官**
+
+```python
+def test_length_sorted_batch_matches_single_doc_trees_exactly(cpu_engine):
+    # 故意将 2 词超短句与长难句跨篇混排，验证“全局打散按句长拼车”与“单篇逐个算”一字不差
+    mixed_docs = [
+        "Wait here. Although previous implementations spawned external Java processes, modern pipelines batch tensors.",
+        "I slept.",
+        "Run fast, and win!",
+    ]
+    single_res = [cpu_engine.analyze_text(d, include_trees=True) for d in mixed_docs]
+    batch_res = cpu_engine.analyze_batch(mixed_docs, include_trees=True)
+
+    for s, b in zip(single_res, batch_res):
+        assert s.indices == b.indices  # 14 项复杂度指标必须分毫不差
+        assert s.trees == b.trees      # 连整棵括号句法树字符串都必须 100% 一致
+```
+
+除此之外，这 46 位考官还把**牛津逗号并列中心语（`quickly, and quietly`）**、**全套 60 篇语料 840 组原版 Stanford Tregex 黄金结果回归比对**，以及大模型真实输出里常见的 **Emoji 表情（`🚀🎉`）、中英混杂、超长网址、纯空格/空回答防除零崩溃** 全部纳入了自动化质检。
+
+---
+
+## 6. 一键发车指南与学术引用规范
+
+目前 `flash-l2sca` 已正式上线官方 PyPI 并按 MIT 协议开源，包含全部源码、46 项自动化单元测试（`93.8%` 语句覆盖率）、60 篇多文体评测集、消融复现脚本、**单文件零配置 Google Colab 测速笔记本**以及 **Gradio 交互式网页应用**。
 
 - **GitHub 仓库**：`https://github.com/unyuchen/flash-l2sca`
 - **PyPI 官方主页**：`https://pypi.org/project/flash-l2sca/`
-- **命令行一键导出 CSV（语料库同学零代码直接用！）**：
+- **命令行一键导出 CSV（支持直接传入整个 `.txt` 作文文件夹或 `.jsonl`，零代码即用！）**：
   ```bash
   pip install flash-l2sca
-  flash-l2sca your_essays.jsonl --format csv -o l2sca_14_indices.csv
+  flash-l2sca ./your_essays_folder/ --format csv -o l2sca_14_indices.csv
   ```
 - **本地启动可视化试玩网页（输入英文段落秒看 14 项指标 + 括号句法树）**：
   ```bash
