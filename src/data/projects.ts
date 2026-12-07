@@ -53,4 +53,31 @@ export const projects: ProjectItem[] = [
       docs: '/blog/flash-l2sca/',
     },
   },
+  {
+    id: 'um-admissions-rag-cms',
+    name: {
+      en: 'um-admissions-rag-cms',
+      zh: 'um-admissions-rag-cms',
+    },
+    tagline: {
+      en: 'Hybrid RAG Q&A engine and zero-code visual CMS for University of Macau graduate admissions.',
+      zh: '面向澳门大学研究生招生咨询与网申排障的混合 RAG 智能问答与零代码可视化内容管理系统。',
+    },
+    description: {
+      en: 'Open-source public-good admissions portal for UM FIC & FEG combining a two-tier verified knowledge base (SHA-256 official policy sync + 22-step application troubleshooting), DeepSeek SSE streaming with zero-speculation guardrails and 17-office Gatekeeper routing, plus a zero-code inline visual CMS with 0.1s in-memory BM25/TF-IDF hot-reload.',
+      zh: '面向澳大信息学院（FIC）与工学院（FEG）的开源公益硕博申请咨询平台：融合双层核验知识底座（官网 SHA-256 增量同步 + 22 步网申实操排障）、零臆测 DeepSeek 流式推理与全校 17 部门守门员路由，并内置零代码双模可视化 CMS（0.1 秒内存热重建 BM25/TF-IDF 索引、版本回滚与月度预算熔断）。',
+    },
+    period: '2026',
+    category: 'engineering',
+    featured: true,
+    highlightMetric: {
+      en: '2-tier zero-speculation Hybrid RAG · 0.1s BM25/TF-IDF hot-reload · Zero-code Visual CMS',
+      zh: '双层零臆测混合 RAG · 0.1 秒索引内存热重建 · 零代码双模可视化 CMS',
+    },
+    techStack: ['Python', 'FastAPI', 'Hybrid RAG (BM25/TF-IDF)', 'DeepSeek API', 'Docker / Caddy'],
+    links: {
+      code: 'https://github.com/unyuchen/um-admissions-rag-cms',
+      demo: 'https://umacauapply.site/chat',
+    },
+  },
 ];
