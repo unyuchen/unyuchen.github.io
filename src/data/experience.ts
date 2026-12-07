@@ -157,7 +157,7 @@ export const awards: AwardItem[] = [
     },
   },
   {
-    year: '2026.09',
+    year: '2026.08',
     title: {
       en: 'Certificate of Appreciation (Coordination Team Leader), UM 45th Anniversary: World Universities Public Speaking Invitational Championship 2026',
       zh: '感谢状（协调团队负责人 / Coordination Team Leader）—— 庆祝澳门大学 45 周年校庆：2026 年全球大学演讲邀请赛',
