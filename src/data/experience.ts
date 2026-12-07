@@ -225,8 +225,8 @@ export const leadershipItems: LeadershipItem[] = [
     },
     period: '2026.08 – Present',
     description: {
-      en: 'Coordinated graduate admissions promotion and inter-university outreach across 30+ Project 985 and 211 universities in Mainland China, supervised by <a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">Ms. Grace Ka Man Chio</a>.',
-      zh: '在<a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">赵家雯老师</a>指导下负责研究生招生宣传与高校外联，累计对接联系内地 30 余所 985、211 高校。',
+      en: 'Coordinated graduate admissions promotion and inter-university outreach across 30+ Project 985 and 211 universities in Mainland China (supervised by <a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">Ms. Grace Ka Man Chio</a>), and built & deployed an <a href="https://umacauapply.site/chat" target="_blank" rel="noopener noreferrer" class="academic-link">AI-powered M.Sc./Ph.D. admissions Q&A portal</a> integrated with the DeepSeek API for automated applicant consultation.',
+      zh: '在<a href="https://fic.um.edu.mo/zh-hant/people/gracechio/" target="_blank" rel="noopener noreferrer" class="academic-link">赵家雯老师</a>指导下负责研究生招生宣传与高校外联，累计对接联系内地 30 余所 985、211 高校；并搭建上线<a href="https://umacauapply.site/chat" target="_blank" rel="noopener noreferrer" class="academic-link">信息学院与工学院硕博申请智能咨询网站</a>，接入 DeepSeek API 实现自动化智能答疑。',
     },
   },
   {
