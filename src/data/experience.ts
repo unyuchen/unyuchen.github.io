@@ -120,6 +120,28 @@ export const experiences: ExperienceItem[] = [
       },
     ],
   },
+  {
+    organization: {
+      en: 'Yichun Municipal Bureau of Industry and Information Technology',
+      zh: '宜春市工业和信息化局',
+    },
+    role: {
+      en: 'Data Analytics & AI Intern',
+      zh: '数据分析与人工智能实习生',
+    },
+    period: '2024.07 – 2024.08',
+    location: {
+      en: 'Yichun, Jiangxi, China',
+      zh: '中国 · 江西宜春',
+    },
+    type: 'industry',
+    highlights: [
+      {
+        en: 'Developed Python data pipelines and LLM-agent workflows to analyze operational indicators of above-designated-size industrial enterprises, building visual analytics reports to support municipal policy and executive decision-making.',
+        zh: '运用 Python 数据处理流水线与大模型智能体（LLM Agent）分析全市规模以上工业企业运行现状，构建多维数据可视化简报，为部门态势研判与管理决策提供数据支撑。',
+      },
+    ],
+  },
 ];
 
 export const awards: AwardItem[] = [
@@ -135,6 +157,17 @@ export const awards: AwardItem[] = [
     },
   },
   {
+    year: '2026.09',
+    title: {
+      en: 'Certificate of Appreciation (Coordination Team Leader), UM 45th Anniversary: World Universities Public Speaking Invitational Championship 2026',
+      zh: '感谢状（协调团队负责人 / Coordination Team Leader）—— 庆祝澳门大学 45 周年校庆：2026 年全球大学演讲邀请赛',
+    },
+    issuer: {
+      en: 'Student Affairs Office, University of Macau',
+      zh: '澳门大学学生事务部',
+    },
+  },
+  {
     year: '2026.08',
     title: {
       en: "Full Master's Funding (Graduate Assistantship)",
@@ -146,10 +179,10 @@ export const awards: AwardItem[] = [
     },
   },
   {
-    year: '2024.12',
+    year: '2023, 2024',
     title: {
-      en: 'University Scholarship',
-      zh: '山东农业大学奖学金',
+      en: 'University Scholarship (Consecutive Recipient, 2023 & 2024)',
+      zh: '山东农业大学奖学金（2023、2024 连续两年获奖）',
     },
     issuer: {
       en: 'Shandong Agricultural University',
@@ -209,6 +242,21 @@ export const leadershipItems: LeadershipItem[] = [
     description: {
       en: 'Co-organized 2 residential community events, assisted with daily hall operations, and mediated interpersonal conflicts among postgraduate residents.',
       zh: '协助策划并举办 2 场研究生社区活动，参与宿舍日常服务管理并协调化解住宿生矛盾。',
+    },
+  },
+  {
+    role: {
+      en: 'Student Technical Lead',
+      zh: '学生团队负责人（Student Technical Lead）',
+    },
+    organization: {
+      en: 'Network and Information Center, Shandong Agricultural University',
+      zh: '山东农业大学 网络信息中心',
+    },
+    period: '2024.01 – 2025.12',
+    description: {
+      en: 'Led the student technical team in campus-wide network troubleshooting, multimedia classroom infrastructure operations, and IT hardware/software support for faculty.',
+      zh: '统筹学生运维团队负责校园网络故障排查、多媒体教学设施运维保障及教职工终端技术支持工作。',
     },
   },
 ];

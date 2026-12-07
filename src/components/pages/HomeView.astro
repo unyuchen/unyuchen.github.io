@@ -162,7 +162,10 @@ const linkCls =
             <span class={dateCls}>{fmt(exp.period)}</span>
             <div>
               <p class="text-[15px] font-medium text-[var(--text-primary)]">{pickText(exp.role, locale)}</p>
-              <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(exp.organization, locale)}</p>
+              <p class="mt-0.5 text-sm text-[var(--text-secondary)]">
+                {pickText(exp.organization, locale)}
+                <span class="text-[var(--text-muted)]"> · {pickText(exp.location, locale)}</span>
+              </p>
               {exp.highlights.map((h) => (
                 <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]" set:html={pickText(h, locale)} />
               ))}
