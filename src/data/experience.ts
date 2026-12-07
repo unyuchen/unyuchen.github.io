@@ -251,9 +251,9 @@ export const leadershipItems: LeadershipItem[] = [
     },
     organization: {
       en: 'Network and Information Center, Shandong Agricultural University',
-      zh: '山东农业大学 网络信息中心',
+      zh: '山东农业大学 网络与信息中心',
     },
-    period: '2024.01 – 2025.12',
+    period: '2023.05 – 2025.01',
     description: {
       en: 'Led the student technical team in campus-wide network troubleshooting, multimedia classroom infrastructure operations, and IT hardware/software support for faculty.',
       zh: '统筹学生运维团队负责校园网络故障排查、多媒体教学设施运维保障及教职工终端技术支持工作。',
