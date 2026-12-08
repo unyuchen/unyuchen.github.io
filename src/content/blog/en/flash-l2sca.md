@@ -1,5 +1,5 @@
 ---
-title: "From 100x+ Speedups to LLM Syntactic Alignment: Rebuilding the Syntactic Complexity Tool L2SCA (Lu, 2010) in Pure Python with Stanford Stanza"
+title: "flash-l2sca: Fast, Fine-Grained Syntactic Complexity Analysis and LLM Alignment"
 description: "Say goodbye to the Java Virtual Machine and temporary file I/O. Achieving 100% zero-error alignment with Stanford Tregex, 184–519x cross-platform speedups, span-level microscopy, bidirectional profile alignment, GRPO rewards, and judge debiasing."
 pubDate: 2026-12-06
 tags: ["Computational Linguistics", "Syntactic Complexity", "LLM Alignment", "PyTorch", "Open Source"]
