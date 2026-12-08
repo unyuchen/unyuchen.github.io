@@ -1,5 +1,5 @@
 ---
-title: "flash-l2sca：极速、细粒度句法复杂度分析与大模型对齐"
+title: "flash-l2sca:百倍提速句法复杂度分析，实现白盒分析与LLM风格对齐"
 description: "告别 Java 虚拟机与临时文件 I/O。与原版 Stanford Tregex 100% 零误差对齐、实现 184–519 倍跨平台提速，并拓展原话级句法显微镜、双向句法画像对齐、GRPO 强化学习奖励与裁判去偏。"
 pubDate: 2026-12-06
 tags: ["计算语言学", "句法复杂度", "LLM 对齐", "PyTorch", "开源工具"]
