@@ -12,7 +12,7 @@ import { profile } from '../../data/profile';
 import { newsItems } from '../../data/news';
 import { publications } from '../../data/publications';
 import { projects } from '../../data/projects';
-import { awards, education, experiences, leadershipItems } from '../../data/experience';
+import { awards, education, experiences } from '../../data/experience';
 
 interface Props {
   locale: Locale;
@@ -23,6 +23,7 @@ const ui = getUi(locale);
 
 const selectedPubs = publications.filter((p) => p.selected);
 const featuredProjects = projects.filter((p) => p.featured);
+const academicAwards = awards.filter((a) => a.scope !== 'community');
 const recentPosts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === locale))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -93,15 +94,65 @@ const linkCls =
 
   {
     profile.statusBanner && (
-      <p class="mt-10 border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p class="mt-8 border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed text-[var(--text-secondary)]">
         {pickText(profile.statusBanner, locale)}
       </p>
     )
   }
 
-  <!-- About -->
-  <section class="mt-16">
-    <SectionTitle title={ui.home.aboutTitle} />
+  <!-- General Intro & Dual-Track Portal Cards -->
+  <section class="mt-8">
+    <p
+      class="text-[15px] leading-[1.82] text-[var(--text-secondary)]"
+      set:html={pickText(profile.generalIntro, locale)}
+    />
+
+    <div class="mt-6 grid gap-3.5 sm:grid-cols-2">
+      <a
+        href="#academic-main"
+        class="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition-all hover:border-[var(--accent)]/60 hover:bg-[var(--accent-soft)]/35"
+      >
+        <div>
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
+            {ui.home.portalAcademicBadge}
+          </span>
+          <h2 class="mt-1.5 text-base font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+            {ui.home.portalAcademicTitle}
+          </h2>
+          <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            {ui.home.portalAcademicDesc}
+          </p>
+        </div>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
+          ↓ {ui.home.portalAcademicCta}
+        </span>
+      </a>
+
+      <a
+        href={localizedPath(locale, 'life')}
+        class="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition-all hover:border-[var(--accent)]/60 hover:bg-[var(--bg-subtle)]/80"
+      >
+        <div>
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            {ui.home.portalLifeBadge}
+          </span>
+          <h2 class="mt-1.5 text-base font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+            {ui.home.portalLifeTitle}
+          </h2>
+          <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            {ui.home.portalLifeDesc}
+          </p>
+        </div>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+          {ui.home.portalLifeCta} →
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Pure Academic Main Stream -->
+  <section id="academic-main" class="mt-14 scroll-mt-24">
+    <SectionTitle title={ui.home.researchFocusTitle} />
     <div class="space-y-4 text-[15px] leading-[1.85] text-[var(--text-secondary)]">
       {profile.bioParagraphs.map((para) => <p set:html={pickText(para, locale)} />)}
     </div>
@@ -176,12 +227,12 @@ const linkCls =
     </ul>
   </section>
 
-  <!-- Honors & Awards -->
+  <!-- Honors & Awards (Pure Academic & Data Competitions) -->
   <section class="mt-16">
     <SectionTitle title={ui.cv.awardsTitle} />
     <ul class="space-y-4">
       {
-        awards.map((award) => (
+        academicAwards.map((award) => (
           <li class={row}>
             <span class={dateCls}>{award.year}</span>
             <div>
@@ -193,30 +244,6 @@ const linkCls =
       }
     </ul>
   </section>
-
-  <!-- Leadership & Service -->
-  {
-    leadershipItems.length > 0 && (
-      <section class="mt-16">
-        <SectionTitle title={ui.cv.serviceTitle} />
-        <ul class="space-y-5">
-          {leadershipItems.map((item) => (
-            <li class={row}>
-              <span class={dateCls}>{fmt(item.period)}</span>
-              <div>
-                <p class="text-[15px] font-medium text-[var(--text-primary)]">{pickText(item.role, locale)}</p>
-                <p class="mt-0.5 text-sm text-[var(--text-secondary)]">{pickText(item.organization, locale)}</p>
-                <p
-                  class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]"
-                  set:html={pickText(item.description, locale)}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
 
   {
     selectedPubs.length > 0 && (

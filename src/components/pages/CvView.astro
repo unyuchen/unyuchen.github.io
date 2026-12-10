@@ -134,7 +134,9 @@ const btnCls =
         skillGroups.map((group) => (
           <li class={row}>
             <span class="pt-[2px] text-[13px] font-medium text-[var(--text-primary)]">{pickText(group.category, locale)}</span>
-            <p class="text-[14.5px] text-[var(--text-secondary)]">{group.items.join(' · ')}</p>
+            <p class="text-[14.5px] text-[var(--text-secondary)]">
+              {group.items.map((item) => (typeof item === 'string' ? item : pickText(item, locale))).join(' · ')}
+            </p>
           </li>
         ))
       }

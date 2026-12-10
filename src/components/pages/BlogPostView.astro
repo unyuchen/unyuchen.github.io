@@ -43,6 +43,11 @@ const alternatePath = post.data.translationSlug
         <span>
           {post.data.readingMinutes} {ui.blog.minRead}
         </span>
+        {post.data.vault && (
+          <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+            {locale === 'zh' ? '🔒 本地保密预览 · 不会随构建公开' : '🔒 Local Vault Preview · Never Built Publicly'}
+          </span>
+        )}
       </div>
 
       <h1 class="mt-3 text-2xl font-bold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl">

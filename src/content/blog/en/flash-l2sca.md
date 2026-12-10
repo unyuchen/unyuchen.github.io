@@ -171,7 +171,7 @@ You might wonder: *"Do we really need to be this meticulous? Couldn't an LLM whi
 | Drop `VP > S` clause-parent limit (`VP1`) | `44 / 164` | **`26.83%`** | `VP/T` spikes *(`has been studying` counted 3 times)* | `2.284` vs. `1.891` *(+20.8%)* | `0.3928` |
 | Drop `NP !> NP` maximal-NP guard (`CN1`) | `49 / 164` | **`29.88%`** | `CN/T` heavily inflated *(nested NPs double-counted)* | `2.518` vs. `2.064` *(+22.0%)* | `0.4650` |
 
-Drop even a single constraint, and **20% to 30% of sentences in real prose are miscounted on the spot**. Full `flash-l2sca`, by contrast, achieves **`0` subtree count discrepancies against the reference Stanford Tregex engine, with `Pearson r = 1.0000`, `Spearman ρ = 1.0000`, and `MAE = 0.000000`.**
+Drop even a single constraint, and **20% to 30% of sentences in real prose are miscounted on the spot**. This means if you cut corners with a quick bracket-counting regex, 15%–20% of your reported "syntactic complexity gain" may be pure accounting illusion from double-counting `to do` infinitives or nested noun phrases. Full `flash-l2sca`, by contrast, achieves **`0` subtree count discrepancies against the reference Stanford Tregex engine, with `Pearson r = 1.0000`, `Spearman ρ = 1.0000`, and `MAE = 0.000000`.**
 
 ---
 
@@ -245,9 +245,9 @@ To control for this confounding variable, we drew **1,000 sign-balanced, length-
 
 With total word counts nearly identical, `flash-l2sca` identified three clear structural divergences between humans and LLMs.
 
-1. **Collapsed Breathing Rhythm `W_cv`**: Human mean **`0.519`** vs. LLM **`0.345`**, reaching a large effect size of **`Cohen's d = -1.05`**, $p = 6.7 \times 10^{-97}$. LLM sentence lengths remain highly uniform, lacking the varied cadence of natural human prose.
+1. **Collapsed Breathing Rhythm `W_cv`**: Human mean **`0.519`** vs. LLM **`0.345`**, reaching a large effect size of **`Cohen's d = -1.05`**, $p = 6.7 \times 10^{-97}$. In statistics, `|d| > 0.8` already signals a huge gap—meaning that in sentence-length breathing cadence, humans and AI practically live in two different worlds, with LLM sentences marching along at uniform length.
 2. **Intra-Sentence Paired and Triadic Phrase Habit `CP/T`**: Human **`0.414`** vs. LLM **`0.727`**, yielding **`Cohen's d = +0.79`**, $p = 6.0 \times 10^{-75}$. Empirical data confirms that LLMs routinely assemble neat `"A and B"` or `"X, Y, and Z"` coordinated phrases inside sentences, such as *"clear and concise"*. Humans instead link independent clauses with conjunctions more often, giving humans a higher `T/S` of `1.137` vs. `1.111`.
-3. **Denser Clausal Attachment and Modified Noun Stacking Across the Board**: Even with slightly fewer total words, the LLM scores significantly higher than human answers on complex T-unit share `CT/T` at `0.660` vs. `0.541` with `d = +0.55`, subordinate clause share `DC/C` at `0.456` vs. `0.410` with `d = +0.36`, T-unit length `MLT` at `20.2` vs. `18.4` with `d = +0.33`, and complex nominal density `CN/T` at `2.05` vs. `1.89` with `d = +0.19` driven primarily by `CN1` modified noun phrases.
+3. **Denser Clausal Attachment and Modified Noun Stacking Across the Board**: Even with slightly fewer total words, the LLM scores significantly higher than human answers on complex T-unit share `CT/T` at `0.660` vs. `0.541` with `d = +0.55`, subordinate clause share `DC/C` at `0.456` vs. `0.410` with `d = +0.36`, T-unit length `MLT` at `20.2` vs. `18.4` with `d = +0.33`, and complex nominal density `CN/T` at `2.05` vs. `1.89` with `d = +0.19` driven primarily by `CN1` modified noun phrases. Taken together, this means even at strictly equal word counts, ChatGPT packs every sentence denser with stacked clauses and modifiers than humans do—the exact grammatical root of why AI prose often feels airless and exhausting to read.
 
 ![Length-Matched Human vs. LLM Syntactic Divergence and Judge Complexity-Bias Removal](/images/blog/flash-l2sca/fig5_human_llm_alignment.png)
 

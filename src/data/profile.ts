@@ -25,6 +25,8 @@ export interface ProfileConfig {
   avatar: string;
   /** 申请博士 / 求职状态提示条（设为 null 可隐藏） */
   statusBanner: LocalizedText | null;
+  /** 首屏 2-3 行通用双栖总纲，引出 Academic 与 Life 两大板块 */
+  generalIntro: LocalizedText;
   bioParagraphs: LocalizedText[];
   researchInterests: LocalizedText[];
   /**
@@ -60,6 +62,10 @@ export const profile: ProfileConfig = {
   emailDomain: 'connect.um.edu.mo',
   avatar: '/images/avatar.jpg',
   statusBanner: null,
+  generalIntro: {
+    en: 'M.Sc. student in Artificial Intelligence at the University of Macau (advised by <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>), researching trustworthy and generalizable intelligent systems—and off duty, climbing 5,000m+ snow mountains, chatting on Class A Amateur Radio, and serving the campus community.',
+    zh: '澳门大学人工智能硕士研究生（师从<a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">金高杰教授</a>），专注于可信人工智能与高效智能系统构建；科研之外，攀登五千米级雪山、持 A 类执照在电波里交友聊天，并持续参与校园社群与技术公益。',
+  },
   bioParagraphs: [
     {
       en: 'I am an M.Sc. student in Artificial Intelligence at the University of Macau, advised by <a href="https://alexkael.github.io/" target="_blank" rel="noopener noreferrer" class="academic-link">Prof. Gaojie Jin</a>, where I also serve as a Research Assistant and Teaching Assistant. Previously, I received my B.Eng. in Artificial Intelligence from Shandong Agricultural University.',

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../SectionTitle.astro';
+import type { Locale } from '../../i18n/ui';
+import { getUi, localizedPath, pickText, withBase } from '../../i18n/utils';
+import { amateurRadio, communityStories, lifeHero, mountains } from '../../data/life';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const fmt = (p: string) => (locale === 'zh' ? p.replace('Present', '至今') : p);
+---
+
+<BaseLayout locale={locale} title={ui.life.pageTitle} description={pickText(lifeHero.intro, locale)}>
+  <!-- Hero / Intro -->
+  <header>
+    <p class="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+      {pickText(lifeHero.eyebrow, locale)}
+    </p>
+    <h1 class="mt-2 text-[1.9rem] font-semibold leading-tight tracking-tight text-[var(--text-primary)] sm:text-[2.15rem]">
+      {pickText(lifeHero.title, locale)}
+    </h1>
+    <p class="mt-4 max-w-2xl text-[15px] leading-[1.85] text-[var(--text-secondary)]">
+      {pickText(lifeHero.intro, locale)}
+    </p>
+
+    <!-- Quick Footprint Strip -->
+    <div class="mt-7 grid gap-3 sm:grid-cols-3">
+      {
+        lifeHero.stats.map((stat) => (
+          <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5">
+            <p class="font-mono text-lg font-semibold tracking-tight text-[var(--text-primary)]">{stat.value}</p>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">{pickText(stat.label, locale)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </header>
+
+  <!-- Chapter 1: Alpine & Mountaineering -->
+  <section id="mountains" class="mt-16 scroll-mt-24">
+    <SectionTitle title={ui.life.mountainsTitle} />
+    <div class="space-y-6">
+      {
+        mountains.map((m) => (
+          <article class="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-colors hover:border-slate-300 dark:hover:border-slate-700">
+            {m.image ? (
+              <div class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                <img
+                  src={withBase(m.image)}
+                  alt={`${pickText(m.name, locale)} (${m.elevation})`}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                />
+                <span class="absolute bottom-3 left-4 rounded-full bg-slate-950/75 px-3 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm">
+                  ▲ {m.elevation} · {pickText(m.status, locale)}
+                </span>
+              </div>
+            ) : (
+              <div class="relative overflow-hidden border-b border-[var(--border-hairline)] bg-gradient-to-br from-sky-500/[0.07] via-[var(--bg-subtle)] to-indigo-500/[0.06] px-6 py-7 dark:from-sky-400/[0.09] dark:via-[var(--bg-subtle)] dark:to-slate-800/40">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)]/90 px-3 py-1 font-mono text-xs font-medium text-[var(--accent)] ring-1 ring-[var(--border-hairline)]">
+                    ▲ {pickText(m.status, locale)} · {m.date}
+                  </span>
+                  <span class="font-mono text-xs text-[var(--text-muted)]">{pickText(m.location, locale)}</span>
+                </div>
+
+                <div class="mt-5 flex items-end justify-between gap-4">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                      {ui.life.elevationLabel}
+                    </p>
+                    <p class="mt-0.5 font-mono text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                      {m.elevation}
+                    </p>
+                  </div>
+
+                  <!-- Minimalist Alpine Ridge Profile SVG -->
+                  <svg
+                    viewBox="0 0 220 68"
+                    class="h-14 w-44 shrink-0 text-[var(--accent)] opacity-75 sm:h-16 sm:w-52"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 64 L48 40 L76 48 L132 10 L172 38 L192 28 L216 64"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M32 64 L76 48 L132 24 L178 52 L204 64"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-dasharray="3 3"
+                      opacity="0.45"
+                    />
+                    <circle cx="132" cy="10" r="3" fill="currentColor" />
+                  </svg>
+                </div>
+              </div>
+            )}
+
+            <div class="p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-lg font-semibold text-[var(--text-primary)]">{pickText(m.name, locale)}</h3>
+                {m.image && (
+                  <span class="font-mono text-xs text-[var(--text-muted)]">
+                    {m.date} · {pickText(m.location, locale)}
+                  </span>
+                )}
+              </div>
+              <p class="mt-2.5 text-[14.5px] leading-[1.8] text-[var(--text-secondary)]">
+                {pickText(m.reflection, locale)}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Chapter 2: Amateur Radio -->
+  <section id="radio" class="mt-16 scroll-mt-24">
+    <SectionTitle title={ui.life.radioTitle} />
+    <article class="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+      {
+        amateurRadio.image && (
+          <div class="aspect-[16/8] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+            <img
+              src={withBase(amateurRadio.image)}
+              alt={pickText(amateurRadio.title, locale)}
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        )
+      }
+      <div class="p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent)] dark:text-sky-300">
+              ◉ {pickText(amateurRadio.badge, locale)}
+            </span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">
+              {ui.life.licensedSince} {amateurRadio.licensedDate}
+            </span>
+          </div>
+
+          <!-- Minimalist RF Wave Motif -->
+          <svg
+            viewBox="0 0 120 24"
+            class="h-5 w-24 text-[var(--accent)] opacity-65"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 12 Q 12 2, 22 12 T 42 12 T 62 12 T 82 12 T 102 12 T 118 12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <h3 class="mt-4 text-lg font-semibold text-[var(--text-primary)]">
+          {pickText(amateurRadio.title, locale)}
+        </h3>
+
+        <p class="mt-2.5 text-[14.5px] leading-[1.8] text-[var(--text-secondary)]">
+          {pickText(amateurRadio.description, locale)}
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+          <div class="flex flex-wrap gap-1.5">
+            {
+              amateurRadio.tags.map((tag) => (
+                <span class="rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">
+                  {pickText(tag, locale)}
+                </span>
+              ))
+            }
+          </div>
+          <span class="font-mono text-[11.5px] text-[var(--text-muted)]">
+            {pickText(amateurRadio.privacyNote, locale)}
+          </span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Chapter 3: Campus & Community -->
+  <section id="community" class="mt-16 scroll-mt-24">
+    <SectionTitle title={ui.life.communityTitle} />
+    <div class="space-y-4">
+      {
+        communityStories.map((item) => (
+          <article class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-slate-300 dark:hover:border-slate-700">
+            {item.image && (
+              <div class="mb-4 aspect-[16/8] w-full overflow-hidden rounded-lg bg-[var(--bg-subtle)]">
+                <img
+                  src={withBase(item.image)}
+                  alt={pickText(item.role, locale)}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                {pickText(item.badge, locale)}
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{fmt(item.period)}</span>
+            </div>
+
+            <h3 class="mt-2.5 text-[15.5px] font-semibold text-[var(--text-primary)]">
+              {pickText(item.role, locale)}
+            </h3>
+            <p class="mt-0.5 text-[13.5px] text-[var(--text-secondary)]">
+              {pickText(item.organization, locale)}
+            </p>
+            <p
+              class="mt-2.5 text-[14px] leading-[1.78] text-[var(--text-muted)]"
+              set:html={pickText(item.story, locale)}
+            />
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Cross-Link Back to Academic Track -->
+  <section class="mt-16 border-t border-[var(--border-hairline)] pt-8">
+    <div class="flex flex-col items-start justify-between gap-4 rounded-xl bg-[var(--bg-subtle)] px-5 py-4 sm:flex-row sm:items-center">
+      <p class="text-sm text-[var(--text-secondary)]">{ui.life.backToAcademicHint}</p>
+      <a
+        href={localizedPath(locale, '')}
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        ← {ui.life.backToAcademicBtn}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

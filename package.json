@@ -4,10 +4,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "astro dev --host 127.0.0.1",
+    "dev:vault": "BLOG_VAULT_PREVIEW=1 astro dev --host 127.0.0.1",
+    "vault": "node scripts/blog-vault.mjs ui",
+    "vault:list": "node scripts/blog-vault.mjs list",
+    "vault:hide": "node scripts/blog-vault.mjs hide",
+    "vault:show": "node scripts/blog-vault.mjs show",
+    "start": "astro dev --host 127.0.0.1",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "astro": "astro"
   },

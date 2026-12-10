@@ -25,3 +25,4 @@ pnpm-debug.log*
 # Personal / Private local folders (never push to public repo)
 transcript_submission/
 cisc7026_proposal/
+private_vault/

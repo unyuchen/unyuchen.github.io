@@ -24,11 +24,13 @@ export interface AwardItem {
   year: string;
   title: LocalizedText;
   issuer: LocalizedText;
+  /** academic 默认展示在学术主页与 CV；community 归入 /life 与完整 CV */
+  scope?: 'academic' | 'community';
 }
 
 export interface SkillGroup {
   category: LocalizedText;
-  items: string[];
+  items: Array<string | LocalizedText>;
 }
 
 export const education: EducationItem[] = [
@@ -158,6 +160,7 @@ export const awards: AwardItem[] = [
   },
   {
     year: '2026.08',
+    scope: 'community',
     title: {
       en: 'Certificate of Appreciation (Coordination Team Leader), UM 45th Anniversary: World Universities Public Speaking Invitational Championship 2026',
       zh: '感谢状（协调团队负责人 / Coordination Team Leader）—— 庆祝澳门大学 45 周年校庆：2026 年全球大学演讲邀请赛',
@@ -176,6 +179,18 @@ export const awards: AwardItem[] = [
     issuer: {
       en: 'University of Macau',
       zh: '澳门大学',
+    },
+  },
+  {
+    year: '2024',
+    scope: 'community',
+    title: {
+      en: 'Outstanding Volunteer of Yichun City',
+      zh: '宜春市优秀志愿者',
+    },
+    issuer: {
+      en: 'Yichun, Jiangxi',
+      zh: '江西省宜春市',
     },
   },
   {
@@ -203,6 +218,15 @@ export const skillGroups: SkillGroup[] = [
   {
     category: { en: 'Systems & Tooling', zh: '系统与科研工具' },
     items: ['Linux', 'Git', 'LaTeX'],
+  },
+  {
+    category: { en: 'Certifications', zh: '资质与证书' },
+    items: [
+      {
+        en: 'Class A Amateur Radio Operator License',
+        zh: '业余无线电 A 类操作证书（Class A License）',
+      },
+    ],
   },
 ];
 
@@ -257,6 +281,21 @@ export const leadershipItems: LeadershipItem[] = [
     description: {
       en: 'Led the student technical team in campus-wide network troubleshooting, multimedia classroom infrastructure operations, and IT hardware/software support for faculty.',
       zh: '统筹学生运维团队负责校园网络故障排查、多媒体教学设施运维保障及教职工终端技术支持工作。',
+    },
+  },
+  {
+    role: {
+      en: 'Department Head, Student Union',
+      zh: '学生会部门负责人（Department Head, Student Union）',
+    },
+    organization: {
+      en: 'Student Union, Shandong Agricultural University',
+      zh: '山东农业大学 学生会',
+    },
+    period: '2023.06 – 2024.03',
+    description: {
+      en: 'Directed departmental operations, organized campus-wide student activities, and coordinated cross-department student union initiatives.',
+      zh: '负责学生会部门日常运转与校园学生活动组织统筹，协同跨部门团队推进学生服务工作。',
     },
   },
 ];

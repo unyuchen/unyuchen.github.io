@@ -44,6 +44,11 @@ function slugFromId(id: string): string {
                 <span>
                   {post.data.readingMinutes} {ui.blog.minRead}
                 </span>
+                {post.data.vault && (
+                  <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    {locale === 'zh' ? '🔒 本地保密箱（未公开）' : '🔒 Local Vault (Unpublished)'}
+                  </span>
+                )}
               </div>
 
               <h2 class="mt-2 text-lg font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)]">
