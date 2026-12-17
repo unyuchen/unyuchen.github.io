@@ -1,7 +1,7 @@
 ---
 title: "把多维句法去偏塞进在线 RLOO 翻车了：一次法医级复盘与 7.2 倍“跨题辛普森悖论”"
 description: "flash-l2sca × RL 对齐系列实验（三）：我们先用 flash-l2sca 给已做过长度去偏的 SOTA 开源奖励模型 Skywork-Reward-V2 做体检，发现控掉长度后它仍显著偏爱复杂名词与长 T-unit；随后将事后多维去偏塞进在线 RLOO（ACL 2024），首轮实验却意外受挫。法医级复盘挖出 3 个精确数学根因——尤其是组内相对 RL 中被忽略的 7.2 倍“跨题辛普森悖论”与截断诱发的反常长度奖金。"
-pubDate: 2026-12-12
+pubDate: 2026-12-16
 tags: ["大模型对齐", "RLOO", "ODIN", "奖励去偏", "辛普森悖论", "强化学习", "flash-l2sca"]
 lang: "zh"
 translationSlug: "flash-l2sca-rloo"

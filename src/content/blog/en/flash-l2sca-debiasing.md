@@ -1,7 +1,7 @@
 ---
 title: "Measuring the Syntactic DNA and Judge Debiasing of 13 Major LLMs with flash-l2sca"
 description: "Pulling 11,270 real Stanford AlpacaEval 2.0 responses and GPT-4-Turbo judge logs across 13 major LLMs for a stress test: mapping 14-LLM syntactic DNA, uncovering syntactic preferences that survive length and Markdown controls, and removing 5.3x judge inflation via pairwise debias_scores()."
-pubDate: 2026-12-09
+pubDate: 2026-12-08
 tags: ["LLM Evaluation", "LLM-as-a-Judge", "Syntactic Complexity", "AlpacaEval", "Open Source"]
 lang: "en"
 translationSlug: "flash-l2sca-debiasing"

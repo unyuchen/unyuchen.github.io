@@ -1,7 +1,7 @@
 ---
 title: "When Multi-Dimensional Syntactic Debiasing Backfires in Online RLOO: A Forensic Post-Mortem and a 7.2× Cross-Prompt Simpson's Paradox"
 description: "flash-l2sca × RL Alignment Series (Part 3): Auditing the length-debiased SOTA open reward model Skywork-Reward-V2 reveals significant residual syntactic bias after controlling for length. Yet plugging post-hoc 6D debiasing into online RLOO (ACL 2024) initially backfired. A forensic post-mortem uncovers three exact mathematical root causes—headlined by a 7.2× cross-prompt Simpson's Paradox and a truncation-induced perverse length bonus."
-pubDate: 2026-12-12
+pubDate: 2026-12-16
 tags: ["LLM Alignment", "RLOO", "ODIN", "Reward Debiasing", "Simpson's Paradox", "Reinforcement Learning", "flash-l2sca"]
 lang: "en"
 translationSlug: "flash-l2sca-rloo"

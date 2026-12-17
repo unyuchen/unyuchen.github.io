@@ -1,7 +1,7 @@
 ---
 title: "用 flash-l2sca 实测 13 个主流大模型的句法 DNA 与裁判去偏"
 description: "拉取斯坦福 AlpacaEval 2.0 公开的 13 个主流大模型共 11,270 篇真实回答与 GPT-4-Turbo 裁判日志做压力测试：绘制 14 模型句法 DNA 热力图，揭示剥离字数与 Markdown 排版后依然显著的句法偏好，并用成对 debias_scores() 消除 5.3 倍裁判倾斜。"
-pubDate: 2026-12-09
+pubDate: 2026-12-08
 tags: ["大模型评测", "LLM-as-a-Judge", "句法复杂度", "AlpacaEval", "开源工具"]
 lang: "zh"
 translationSlug: "flash-l2sca-debiasing"

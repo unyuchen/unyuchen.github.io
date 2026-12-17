@@ -1,7 +1,7 @@
 ---
 title: "把细粒度句法塞进在线 GRPO，为什么比只控字数强了两倍？"
 description: "flash-l2sca × RL 对齐系列实验（二）：在单卡 RTX 6000D 上，用 DeepSeek-R1 同款在线 GRPO 严格对比『一维长度区间奖励』与『flash-l2sca 实时句法对齐奖励』。独立盲评裁判显示，接入细粒度句法后质量增益翻倍（+1.29, p=0.011），修复了单控字数导致的节奏塌缩，且显存仅多占 0.37 GB。"
-pubDate: 2026-12-11
+pubDate: 2026-12-14
 tags: ["大模型对齐", "GRPO", "强化学习", "句法复杂度", "flash-l2sca"]
 lang: "zh"
 translationSlug: "flash-l2sca-grpo"

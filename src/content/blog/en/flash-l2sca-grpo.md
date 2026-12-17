@@ -1,7 +1,7 @@
 ---
 title: "Plugging Fine-Grained Syntax into Online GRPO: Why It Doubles the Gain of Length Control Alone"
 description: "flash-l2sca × RL Alignment Series (Part 2): On a single RTX 6000D, we run DeepSeek-R1-style online GRPO comparing 1D Gaussian length rewards against real-time flash-l2sca syntactic alignment rewards. An independent blind cross-family judge shows 2.15× the quality gain (+1.29, p=0.011), fixes rhythm collapse, and adds only 0.37 GB peak VRAM."
-pubDate: 2026-12-11
+pubDate: 2026-12-14
 tags: ["LLM Alignment", "GRPO", "Reinforcement Learning", "Syntactic Complexity", "flash-l2sca"]
 lang: "en"
 translationSlug: "flash-l2sca-grpo"

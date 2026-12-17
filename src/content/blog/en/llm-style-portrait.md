@@ -1,7 +1,7 @@
 ---
 title: "A Stylometric 'Paternity Test' for 34 LLMs: How 'AI Voice' Mutated from 2024 to 2026"
 description: "An empirical longitudinal study across 34 mainstream LLMs and 27,570 prompt-aligned AlpacaEval 2.0 responses (late 2023 to late 2026): auditing 30+ metrics across 7 linguistic families into a 4D orthogonal prose manifold + Markdown and 4-class table anatomy, uncovering de-bureaucratization, the death of sycophantic politeness, causal reasoning-switch effects, and a 15x telegraphic table explosion."
-pubDate: 2026-12-11
+pubDate: 2026-12-12
 tags: ["Computational Linguistics", "Stylometry", "LLM Evaluation", "AlpacaEval", "flash-l2sca", "Open Dataset"]
 lang: "en"
 translationSlug: "llm-style-portrait"
